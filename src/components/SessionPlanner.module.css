@@ -131,18 +131,39 @@
   font-size: 13px;
 }
 
-.book {
-  flex: none;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
 }
 
-.book:disabled {
-  cursor: not-allowed;
+.pay {
+  flex: none;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-bright);
+  color: #0e1a2b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(95, 212, 196, 0.3);
+  transition: background 0.15s;
+}
+
+.pay:hover {
+  background: #7fe3d6;
+}
+
+.pay:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.error {
+  color: #ff8a8a;
+  font-size: 12px;
 }

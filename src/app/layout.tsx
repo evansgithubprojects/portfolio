@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -7,10 +8,25 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+// og:image / twitter:image come from app/opengraph-image.tsx.
 export const metadata: Metadata = {
-  title: "Evan McGhee — Projects & Tutoring",
-  description:
-    "Evan McGhee's portfolio: projects like Break Everything, plus one-on-one programming and computer science tutoring.",
+  metadataBase: siteUrl,
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

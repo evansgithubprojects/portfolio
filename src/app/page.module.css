@@ -188,6 +188,20 @@
   cursor: not-allowed;
 }
 
+.bookLive {
+  padding: 9px 16px;
+  border-color: transparent;
+  color: #0e1a2b;
+  background: var(--accent-bright);
+  box-shadow: 0 0 20px rgba(95, 212, 196, 0.3);
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.bookLive:hover {
+  background: #7fe3d6;
+}
+
 .note {
   margin-top: 14px;
   color: var(--muted);

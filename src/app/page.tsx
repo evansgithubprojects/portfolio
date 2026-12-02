@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Collapsible from "@/components/Collapsible";
 import Dock from "@/components/Dock";
+import SessionBundle from "@/components/SessionBundle";
 import SessionPlanner from "@/components/SessionPlanner";
 import Starfield from "@/components/Starfield";
 import { projects } from "@/data/projects";
@@ -52,45 +54,62 @@ export default function Home() {
         </section>
 
         <section id="tutoring" className={styles.section}>
-          <h2 className={styles.heading}>
-            Tutoring
-            <span className={styles.headingNote}>
-              <span aria-hidden="true">•</span> Free cancellation
-            </span>
-          </h2>
-          <p className={styles.body}>
-            One-on-one programming and computer science help, from your first
-            lines of code to project and interview prep.
-          </p>
-          <ul className={styles.chips}>
-            {tutoringSubjects.map((s) => (
-              <li key={s} className={styles.chip}>
-                {s}
-              </li>
-            ))}
-          </ul>
-          <div className={styles.offers}>
-            <SessionPlanner />
-            {tutoringOffers.map((o) => (
-              <article key={o.id} className={styles.offer}>
-                <div className={styles.offerInfo}>
-                  <div className={styles.offerTop}>
-                    <h3 className={styles.offerTitle}>{o.title}</h3>
-                    <span className={styles.price}>{o.price}</span>
-                    <span className={styles.meta}>{o.duration}</span>
+          <Collapsible
+            sectionId="tutoring"
+            heading={
+              <h2 className={styles.heading}>
+                Tutoring
+                <span className={styles.headingNote}>
+                  <span aria-hidden="true">•</span> Free cancellation
+                </span>
+              </h2>
+            }
+          >
+            <p className={styles.body}>
+              One-on-one programming and computer science help, from your first
+              lines of code to building and shipping your own projects.
+            </p>
+            <ul className={styles.chips}>
+              {tutoringSubjects.map((s) => (
+                <li key={s} className={styles.chip}>
+                  {s}
+                </li>
+              ))}
+            </ul>
+            <div className={styles.offers}>
+              <SessionPlanner />
+              <SessionBundle />
+              {tutoringOffers.map((o) => (
+                <article key={o.id} className={styles.offer}>
+                  <div className={styles.offerInfo}>
+                    <div className={styles.offerTop}>
+                      <h3 className={styles.offerTitle}>{o.title}</h3>
+                      <span className={styles.price}>{o.price}</span>
+                      <span className={styles.meta}>{o.duration}</span>
+                    </div>
+                    <p className={styles.offerBody}>{o.description}</p>
                   </div>
-                  <p className={styles.offerBody}>{o.description}</p>
-                </div>
-                {/* TODO: replace with booking/checkout link */}
-                <button type="button" className={styles.book} disabled>
-                  Coming soon
-                </button>
-              </article>
-            ))}
-          </div>
-          <p className={styles.note}>
-            Recurring plans are billed at most every 2 weeks.
-          </p>
+                  {o.bookingUrl ? (
+                    <a
+                      href={o.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${styles.book} ${styles.bookLive}`}
+                    >
+                      Book {o.title.toLowerCase()} ↗
+                    </a>
+                  ) : (
+                    <button type="button" className={styles.book} disabled>
+                      Coming soon
+                    </button>
+                  )}
+                </article>
+              ))}
+            </div>
+            <p className={styles.note}>
+              Recurring plans are billed at most every 2 weeks.
+            </p>
+          </Collapsible>
         </section>
 
         <section id="projects" className={styles.section}>
