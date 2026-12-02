@@ -1,69 +1,163 @@
 import Image from "next/image";
+import Dock from "@/components/Dock";
+import SessionPlanner from "@/components/SessionPlanner";
+import Starfield from "@/components/Starfield";
+import { projects } from "@/data/projects";
+import { tutoringOffers, tutoringSubjects } from "@/data/tutoring";
+import headshot from "../../public/headshot.jpg";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Starfield />
+      <main id="top" className={styles.main}>
+        <header className={styles.hero}>
+          <div>
+            <h1 className={styles.title}>Hi, I&apos;m Evan McGhee</h1>
+            <p className={styles.subtitle}>
+              I build full-stack products and tutor people learning to
+              code.
+            </p>
+            <div className={styles.ctas}>
+              <a href="#tutoring" className={styles.primary}>
+                Book a tutoring session
+              </a>
+              <a href="#projects" className={styles.secondary}>
+                See my work
+              </a>
+            </div>
+          </div>
+          <Image
+            src={headshot}
+            alt="Evan McGhee"
+            className={styles.avatar}
+            sizes="112px"
+            placeholder="blur"
+            preload
+          />
+        </header>
+
+        <section className={styles.section}>
+          <h2 className={styles.heading}>About</h2>
+          <p className={styles.body}>
+            What gets me excited about tech is the chance to make something
+            that makes people&apos;s lives easier. I like building
+            full-stack products that are useful, accessible and open, and I
+            care most about work that lowers barriers instead of adding them.
+            Tutoring comes from the same place: I love the moment code finally
+            clicks for someone, and I want that moment to be available to
+            anyone who wants it.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+
+        <section id="tutoring" className={styles.section}>
+          <h2 className={styles.heading}>
+            Tutoring
+            <span className={styles.headingNote}>
+              <span aria-hidden="true">•</span> Free cancellation
+            </span>
+          </h2>
+          <p className={styles.body}>
+            One-on-one programming and computer science help, from your first
+            lines of code to project and interview prep.
+          </p>
+          <ul className={styles.chips}>
+            {tutoringSubjects.map((s) => (
+              <li key={s} className={styles.chip}>
+                {s}
+              </li>
+            ))}
+          </ul>
+          <div className={styles.offers}>
+            <SessionPlanner />
+            {tutoringOffers.map((o) => (
+              <article key={o.id} className={styles.offer}>
+                <div className={styles.offerInfo}>
+                  <div className={styles.offerTop}>
+                    <h3 className={styles.offerTitle}>{o.title}</h3>
+                    <span className={styles.price}>{o.price}</span>
+                    <span className={styles.meta}>{o.duration}</span>
+                  </div>
+                  <p className={styles.offerBody}>{o.description}</p>
+                </div>
+                {/* TODO: replace with booking/checkout link */}
+                <button type="button" className={styles.book} disabled>
+                  Coming soon
+                </button>
+              </article>
+            ))}
+          </div>
+          <p className={styles.note}>
+            Recurring plans are billed at most every 2 weeks.
+          </p>
+        </section>
+
+        <section id="projects" className={styles.section}>
+          <h2 className={styles.heading}>Projects</h2>
+          {projects.map((p) => (
+            <article key={p.slug} className={styles.project}>
+              <a
+                href={p.url ?? p.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.shot}
+              >
+                {p.preview.kind === "image" ? (
+                  <Image
+                    src={p.preview.src}
+                    alt={p.preview.alt}
+                    sizes="(max-width: 760px) 100vw, 720px"
+                    placeholder="blur"
+                  />
+                ) : (
+                  <p.preview.Component />
+                )}
+              </a>
+              <div className={styles.projectHead}>
+                <div className={styles.logo} aria-hidden="true">
+                  {p.name[0]}
+                </div>
+                <div>
+                  <h3 className={styles.projectName}>
+                    {p.name}
+                    {p.status && (
+                      <span className={styles.status}>{p.status}</span>
+                    )}
+                  </h3>
+                  <p className={styles.meta}>{p.role}</p>
+                </div>
+              </div>
+              <p className={styles.tagline}>{p.tagline}</p>
+              <p className={styles.body}>{p.description}</p>
+              <ul className={styles.chips}>
+                {p.stack.map((t) => (
+                  <li key={t} className={styles.chip}>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.links}>
+                {p.url && (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    Visit site ↗
+                  </a>
+                )}
+                {p.repo && (
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                    Source on GitHub ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <footer className={styles.footer}>
+          © 2026 Evan McGhee
+        </footer>
       </main>
-    </div>
+      <Dock />
+    </>
   );
 }

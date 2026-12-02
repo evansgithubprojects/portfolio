@@ -1,0 +1,21 @@
+.field {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #cfe3ff;
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.1;
+  }
+}
