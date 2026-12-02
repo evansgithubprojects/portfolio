@@ -77,8 +77,6 @@ export default function Home() {
               ))}
             </ul>
             <div className={styles.offers}>
-              <SessionPlanner />
-              <SessionBundle />
               {tutoringOffers.map((o) => (
                 <article key={o.id} className={styles.offer}>
                   <div className={styles.offerInfo}>
@@ -105,6 +103,8 @@ export default function Home() {
                   )}
                 </article>
               ))}
+              <SessionPlanner />
+              <SessionBundle />
             </div>
             <p className={styles.note}>
               Recurring plans are billed at most every 2 weeks.

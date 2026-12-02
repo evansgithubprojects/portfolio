@@ -14,7 +14,7 @@ if (!key) {
   process.exit(1);
 }
 const stripe = new Stripe(key);
-const mode = key.startsWith("sk_live_") ? "LIVE" : "test";
+const mode = /^(sk|rk)_live_/.test(key) ? "LIVE" : "test";
 
 const wanted = [
   {
