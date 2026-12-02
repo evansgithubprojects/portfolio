@@ -15,6 +15,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
 
+  try {
+    return await createCheckout(body, new URL(request.url).origin);
+  } catch (err) {
+    // Shows up in the host's function logs (e.g. Vercel → Logs).
+    const e = err as { type?: string; message?: string; statusCode?: number };
+    console.error("[checkout] failed:", e.type ?? "Error", e.statusCode ?? "", e.message);
+    return Response.json({ error: "Checkout unavailable" }, { status: 500 });
+  }
+}
+
+async function createCheckout(body: CheckoutRequest, origin: string) {
   const prices = await getPriceIds();
   let mode: Stripe.Checkout.SessionCreateParams.Mode;
   let lineItem: { price: string; quantity: number };
@@ -43,7 +54,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const origin = new URL(request.url).origin;
   const session = await stripe().checkout.sessions.create({
     mode,
     line_items: [lineItem],
