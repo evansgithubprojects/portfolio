@@ -1,9 +1,9 @@
 export const site = {
   name: "Evan McGhee",
-  title: "Evan McGhee — Projects & Tutoring",
-  tagline: "Full-stack products & programming tutoring",
+  title: "Evan McGhee — Projects",
+  tagline: "Full-stack products that are useful and accessible",
   description:
-    "Evan McGhee builds full-stack products and tutors programming and computer science one-on-one. Book a free intro call.",
+    "Evan McGhee builds full-stack products that are useful and accessible.",
 };
 
 /**

@@ -69,7 +69,7 @@ export default function Image() {
               alignSelf: "flex-start",
             }}
           >
-            Book a free intro call
+            See my work
           </div>
         </div>
         <img

@@ -89,17 +89,6 @@
   margin-bottom: 16px;
 }
 
-.headingNote {
-  margin-left: 10px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.headingNote span {
-  margin-right: 10px;
-  color: var(--muted);
-}
-
 .body {
   color: var(--muted);
   font-size: 15px;
@@ -126,87 +115,6 @@
   color: #c3d3e2;
   background: var(--surface);
   border: 1px solid var(--border);
-}
-
-/* Tutoring */
-.offers {
-  display: grid;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.offer {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-.offerInfo {
-  flex: 1;
-}
-
-.offerTop {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.offerTitle {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.price {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent-bright);
-}
-
-.offerBody {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.book {
-  flex: none;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.book:disabled {
-  cursor: not-allowed;
-}
-
-.bookLive {
-  padding: 9px 16px;
-  border-color: transparent;
-  color: #0e1a2b;
-  background: var(--accent-bright);
-  box-shadow: 0 0 20px rgba(95, 212, 196, 0.3);
-  text-align: center;
-  transition: background 0.15s;
-}
-
-.bookLive:hover {
-  background: #7fe3d6;
-}
-
-.note {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
 }
 
 /* Projects */
@@ -312,10 +220,6 @@
   }
   .hero {
     flex-direction: column-reverse;
-  }
-  .offer {
-    flex-direction: column;
-    align-items: stretch;
   }
   .avatar {
     width: 80px;

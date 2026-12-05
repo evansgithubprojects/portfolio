@@ -8,19 +8,12 @@ const icon = {
   projects: (
     <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
   ),
-  tutoring: (
-    <>
-      <path d="M2 9 12 4l10 5-10 5z" />
-      <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-      <path d="M22 9v6" />
-    </>
-  ),
   github: (
     <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
   ),
 };
 
-type Section = "top" | "tutoring" | "projects";
+type Section = "top" | "projects";
 
 type Item = {
   label: string;
@@ -33,13 +26,6 @@ type Item = {
 // Order matches the page so the pill moves in the scroll direction.
 const navItems: Item[] = [
   { label: "Home", href: "#top", icon: "home", section: "top" },
-  {
-    label: "Tutoring",
-    href: "#tutoring",
-    icon: "tutoring",
-    section: "tutoring",
-    text: "Book",
-  },
   { label: "Projects", href: "#projects", icon: "projects", section: "projects" },
 ];
 
@@ -49,7 +35,7 @@ const githubItem: Item = {
   icon: "github",
 };
 
-const tracked: Section[] = ["tutoring", "projects"];
+const tracked: Section[] = ["projects"];
 
 function currentSection(): Section {
   const doc = document.documentElement;
